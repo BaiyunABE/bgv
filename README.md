@@ -9,11 +9,11 @@ A FHE implementation for learning, based on Brakerski–Gentry–Vaikuntanathan,
 - [x] LWE 加解密
 - [x] BitDecomp / PowersOf2
 - [x] 密钥切换
-- [ ] 同态加法
-- [ ] 同态乘法
-- [ ] 重线性化
-- [ ] 模数切换
-- [ ] BGV 模数链
+- [x] 同态加法
+- [x] 同态乘法
+- [x] 重线性化
+- [x] 模数切换
+- [x] BGV 模数链
 
 ---
 
@@ -27,17 +27,28 @@ A FHE implementation for learning, based on Brakerski–Gentry–Vaikuntanathan,
 ## 当前状态
 
 ```bash
-./main.py
+$ ./main.py
+==================================================
+Test 0: 基础加解密 (所有单比特)
+  PASS
+==================================================
+Test 1: 同层加法 (所有 2-bit 组合)
+  PASS
+==================================================
+Test 2: 同层乘法 (所有 2-bit 组合)
+  PASS
+==================================================
+Test 3: 乘法后异层加法 a + b*c
+  PASS
+Test 4: 复合 (a+b)*c
+  PASS
+==================================================
+Test 5: 多次乘法 (a*b)*c
+  PASS
+Test 6: 同一批密文多次使用 (稳定性)
+  PASS
 ```
 
-```
-test 1: pass, m == 1
-test 2: pass, b @ p == c @ s
-test 3: pass, c2 @ s2 - c1 @ s1 = 2
-test 4: pass, m == 1
-```
-
-测试 3 的残差 2 是密钥切换噪声 $2b^Te$，符合预期。
 
 ---
 
